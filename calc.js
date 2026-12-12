@@ -61,7 +61,7 @@
       const ws = b.H === a.H ? null : (a.fin - b.fin) / (b.H - a.H);
       const rs = p.R + (b.econ - a.econ) / kR;
       const g = tm[x] ? b.H / tm[x] : 0, ts = g * p.W ? (a.econ - b.fin) / (p.W * g) : null;
-      be[x] = { ws: ws !== null && ws >= 0 ? ws : null, rs: rs >= 0 ? rs : null, ts: ts !== null && ts > 0 ? ts : null,
+      be[x] = { ws: ws !== null && ws >= 0 ? ws : null, wdir: b.H > a.H ? 'above' : 'below', rs: rs >= 0 ? rs : null, ts: ts !== null && ts > 0 ? ts : null,
         lower: a.econ < b.econ ? 'A' : x, diff: Math.abs(a.econ - b.econ) };
     }
     return { N, rd, O, be, kR };
