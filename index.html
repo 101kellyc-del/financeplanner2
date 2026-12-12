@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>租屋與通勤財務決策分析系統</title>
+<style>
+:root{--bg:#f2f9ff;--bb:#cfe8fa;--bb2:#a9d6f5;--ac:#2a5bd7;--tx:#14275e;--mu:#5f7ba6;--ok:#2e9e6b;--no:#e0645c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--tx);background:var(--bg)}
+header{color:#fff;background:radial-gradient(circle at 92% 0,#ffffff3d 0,#ffffff00 38%),linear-gradient(120deg,#1b46b5,#2a5bd7 50%,#6fb6ef);padding:26px 18px 22px;border-radius:0 0 28px 28px;box-shadow:0 6px 24px #2a5bd726}header .in{max-width:1120px;margin:0 auto;padding:0 16px}.chips span{display:inline-block;margin:10px 6px 0 0;padding:3px 12px;border-radius:20px;background:#ffffff2e;border:1px solid #ffffff55;font-size:12px;font-weight:700;color:#fff}header h1{margin:0;font-size:24px;letter-spacing:.5px}header p{margin:4px 0 0;font-size:13px;color:#dcebff}
+.lay{max-width:1120px;margin:0 auto;padding:16px;display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:820px){.lay{grid-template-columns:1fr}}
+aside{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 4px 18px #2a5bd722;padding:4px 14px 12px}
+@media(max-width:820px){aside{position:static;max-height:none}}
+summary{cursor:pointer;font-weight:700;font-size:16px;padding:10px 0}h2{font-size:17px;margin:26px 0 12px;padding-left:10px;border-left:5px solid var(--ac);border-radius:2px}h2:first-child{margin-top:0}
+.pre button{margin:0 6px 6px 0;padding:6px 12px;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:20px;cursor:pointer;font-size:13px}.pre button.on{background:var(--ac);color:#fff}
+fieldset{border:0;background:var(--bg);border-radius:12px;margin:10px 0;padding:8px 12px 12px}legend{font-weight:700;padding:0 6px;color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}label{font-size:12px;color:var(--mu);display:block}
+input,select{width:100%;padding:6px 8px;border:1px solid var(--bb2);border-radius:8px;font-size:14px;background:#fff;color:var(--tx)}
+.adv-off .a{display:none}.tg{font-size:13px;display:flex;gap:6px;align-items:center;margin:2px 0 8px}.tg input{width:auto}
+.hero{background:linear-gradient(135deg,var(--bb2),var(--bb));border-radius:18px;padding:16px 18px;box-shadow:0 4px 18px #2a5bd722}.hero .big{font-size:22px;font-weight:800}.hero p{margin:6px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card,.cc{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 18px #2a5bd722;border:2px solid transparent}.card{transition:transform .2s,box-shadow .2s}.first .card{animation:up .5s both}.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #2a5bd733}.card.best{border-color:var(--ac);background:linear-gradient(180deg,#f5fbff,#fff)}@keyframes up{from{opacity:0;transform:translateY(8px)}}input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px #2a5bd733}.bar{display:flex;height:8px;border-radius:6px;background:var(--bb);overflow:hidden;margin:2px 0 3px}.bar i{background:var(--ac)}.bar i.t{background:#7cc4f2}.lg{font-size:11px;color:var(--mu);margin-bottom:6px}.lg b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin:0 3px 0 0}.lg b.t{background:#7cc4f2;margin-left:8px}.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.stat span{background:#ffffffbb;border-radius:12px;padding:3px 12px;font-size:12px}.warn{margin-top:8px;padding:6px 10px;border-radius:10px;background:#fff1ef;color:#c0524a;font-size:12px}.hint{font-size:11px;color:var(--mu);margin:6px 2px 0}footer{text-align:center;font-size:12px;color:var(--mu);padding:8px 0 28px}
+.card h3{margin:0 0 6px;font-size:16px}.kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px dashed var(--bb);padding:3px 0}.kv span{color:var(--mu)}.kv b{text-align:right}.kv b,.big,.stat span,td{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;color:#fff}.ok{background:var(--ok)}.no{background:var(--no)}.sm{font-size:11px;color:var(--mu)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.cc svg{width:100%;height:auto}.cc text{font-size:10px;fill:var(--mu)}
+.btn{padding:9px 18px;border:0;background:var(--ac);color:#fff;border-radius:22px;cursor:pointer;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--bb)}th{background:var(--bb);text-align:center}td:first-child{text-align:left}
+.wrap{overflow-x:auto}details.ex{background:#fff;border-radius:16px;padding:4px 16px 10px;margin-top:20px;box-shadow:0 4px 18px #2a5bd722}p.n{font-size:12px;color:var(--mu)}
+.tile{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 18px #2a5bd722}.tile small{color:var(--mu)}.tile b{display:block;font-size:19px}.tile em{font-style:normal;font-size:12px;color:var(--mu)}
+.note{background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 4px 18px #2a5bd71a;margin:8px 0}.qa{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;box-shadow:0 4px 18px #2a5bd71a}.qa b{color:#2a5bd7}.qa p{margin:2px 0 0;font-size:13px}
+.sl{width:100%;accent-color:#2a5bd7}.hb{height:10px;border-radius:6px;background:#2a5bd7}.hb.lo{background:#0f2a6b}.row{display:grid;grid-template-columns:78px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.sel{display:flex;flex-wrap:wrap;gap:8px}.sel label{background:var(--bg);padding:5px 10px;border-radius:16px;font-size:13px;color:var(--tx)}.sel input{width:auto;margin-right:4px}
+td.lo{background:#cfe8fa;font-weight:700}@media print{aside,.btn,.pre{display:none}.lay{display:block}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;padding-bottom:4px}.tabs button{border:0;background:#fff;color:var(--mu);padding:8px 15px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 10px #2a5bd71a}.tabs button.on{background:var(--ac);color:#fff;font-weight:700}.pane{display:none}.pane.on{display:block}.card .tt{font-size:26px;font-weight:800;color:var(--ac);line-height:1.2}.card .tt small{font-size:12px;font-weight:500;color:var(--mu)}.card details summary{font-size:12px;color:var(--mu);padding:6px 0 2px;font-weight:500}.card .badge{margin:6px 0 2px}details.ex{margin-top:14px}
+</style></head><body class="adv-off">
+<header><div class="in"><h1>🏠 租屋與通勤財務決策分析系統</h1><p>住學校附近，還是通勤？不只比錢，也把時間和你的預算算進去。</p><div class="chips"><span>金錢與時間成本比較</span><span>什麼情況下租屋划算</span><span>我負擔得起嗎</span><span>條件改變會怎樣</span></div></div></header>
+<div class="lay">
+<aside><details id="inp" open><summary>輸入你的情況</summary>
+<div class="pre" id="pre"></div>
+<label class="tg"><input type="checkbox" onchange="document.body.classList.toggle('adv-off',!this.checked)">更多設定（折現率、押金、保險、貸款細節…）</label>
+<fieldset><legend>比較哪些方案（至少 2 項）</legend><div class="sel" id="sel"></div></fieldset>
+<div id="form"></div><p><button class="btn" onclick="P=RR.withPreset(cur);init(cur)">還原預設</button> <button class="btn" onclick="print()">列印／存成 PDF</button></p></details></aside>
+<section>
+<div class="hero" id="hero"></div>
+<div class="tabs"><button class="on" onclick="tab(0)">總覽</button><button onclick="tab(1)">我負擔得起嗎</button><button onclick="tab(2)">什麼時候划算</button><button onclick="tab(3)">條件改變會怎樣</button><button onclick="tab(4)">說明</button></div>
+<div class="pane on"><div class="cards" id="dash"></div><div class="note" id="rec"></div><div class="cards" id="res" style="margin-top:12px"></div>
+<details class="ex"><summary>三種成本怎麼看？</summary><p><b>實際金錢成本</b>＝整個比較期間真的要付出的錢（房租、交通費、油錢、車貸…），折算成今天的價值後的合計，不是一年或一個月。<b>時間成本</b>＝通勤占用的時間換算成錢，不會真的扣款。<b>整體成本</b>＝兩者相加。</p><p>例：通勤每月省 7,500 元，但通勤時間價值 10,000 元，租屋整體反而便宜 1,500 元——最省錢不一定最划算。</p></details></div>
+<div class="pane"><div id="aff"></div></div>
+<div class="pane"><div id="be"></div></div>
+<div class="pane"><div class="note"><b>條件變動模擬</b>：一次改一個條件，其他不變，拖動滑桿看結果。</div>
+<div class="qa"><select id="sv" onchange="sim()"><option value="R">房租</option><option value="W">每小時時間價值</option><option value="G">油價</option><option value="T">通勤時間</option></select><input class="sl" id="sp" type="range" min="-30" max="30" step="5" value="0" oninput="sim()"><div id="sout"></div></div>
+<h2>不同生活情況（同時改變多個條件）</h2><div class="note">較有利＝房租、油價 −10%、通勤時間 −10%；較不利＝房租、油價 +10%、通勤時間 +20%。壓力測試，不是價格預測。</div><div class="wrap" id="scn"></div></div>
+<div class="pane"><p class="n">「吃玩等生活費差額」＝選這個方案後，每月比你平常多花（正數）或省下（負數）的吃、玩、購物等錢；各方案本來就一樣的花費不用填。「其他支出」可填任何上面沒有的花費：每月的每月都會算進去，一次性的（進階設定）算在第 0 期。</p><p class="n">金錢以外也別忘了：交通安全、睡眠品質、居住品質、家人陪伴、讀書環境與生活自由度。</p><p><button class="btn" onclick="exp_()">匯出結果（CSV）</button></p>
+<details class="ex" open><summary>計算說明與名詞對照</summary>
+<p><b>每月貸款還款（PMT）</b> = L×r÷[1−(1+r)^(−n)]，r＝年利率÷12。<b>現值（PV）</b>：把不同時間的錢換算成今天的價值，r_d＝(1+年折現率)^(1/12)−1，初始支出在第 0 期、月費在月底。<b>時間成本</b> = (2×單程分鐘÷60)×通勤天數×每小時時間價值×重視程度，只在通勤月份發生。<b>殘值（FV）</b> = 車價×(1−折舊率)^年數。<b>實際金錢成本</b> = 初始支出+貸款現值+日常現值+期末貸款餘額現值−期末回收現值；<b>整體成本</b> = 實際金錢成本+時間成本現值；<b>平均每月成本（等值月成本）</b> = PMT(r_d, N, −成本)。</p>
+<p><b>損益兩平</b>：時薪 W* = (金錢成本_租屋−金錢成本_X)÷(H_X−H_租屋)；房租 R* = R+(整體成本_X−整體成本_租屋)÷k_R；通勤時間 t* = (整體成本_租屋−金錢成本_X)÷(W×g)。</p>
+<p><b>每月實際支出</b>＝每月真的付的現金；<b>初始支出</b>＝第一次要準備的錢；<b>成本現值</b>＝折算成今天的總成本；<b>平均每月成本</b>＝把長期成本攤成等值月付（不等於實際月支出）。</p>
+<p class="n">預設數值為示範假設，非市場實測資料；公式與 Excel「驗算」工作表一致。</p></details>
+</div>
+</section></div><footer>預設數值為示範假設｜計算公式與 Excel 驗算表一致</footer>
+<script src="calc.js"></script>
+<script>
+const NM={A:'租屋',B:'大眾運輸',C:'機車',D:'汽車'},ALL='ABCD'.split(''),SAL=['時薪','月薪','年薪','直接輸入每小時時間價值','不考慮時間成本'];
+const F=[['你的情況',[['salType','時間價值怎麼算'],['salAmt','金額(元)'],['wd','每月工作天數'],['wh','每日工作小時'],['Y','比較年數'],['days','每月通勤天數'],['M','每年通勤月數(寒暑假不通勤)'],['B0','現有可用存款(元)'],['Bm','每月可用住行預算(元)'],['EAR','年折現率(未來的錢換算成今天)%',1]]],
+['油價',[['G','每公升油價(元)']]],
+['A 租屋',[['R','每月房租'],['kdep','押金月數'],['refund','押金退還(%)',1],['util','水電網管(月)'],['furn','家具設備'],['move','搬家'],['meal','每月吃玩等生活費差額(月，可負)'],['subsidy','租屋補助(月)'],['othMA','其他每月支出(選填)'],['othOA','其他一次性支出(選填)'],['transA','租屋後交通(月)'],['tA','單程通勤(分鐘)'],['aA','你有多重視通勤時間(%)',1]]],
+['B 大眾運輸',[['modeB','計費方式'],['pass','月票價格(月)'],['fare','單程票價'],['custB','自訂每月交通費'],['xfer','每日額外轉乘費'],['shuttle','接駁費(月)'],['family','家庭分攤(月)'],['othMB','其他每月支出(選填)'],['othOB','其他一次性支出(選填)'],['lifeB','每月吃玩等生活費差額(月，可負)'],['tB','單程通勤(分鐘)'],['aB','你有多重視通勤時間(%)',1]]]];
+const V=[['mode','購車方式'],['P','車輛價格'],['cur','已有車市值'],['DP','頭期款'],['i','貸款利率(%)',1],['n','貸款期數(月)'],['fee','領牌規費'],['dep','年折舊率(%)',1],['S','單程公里'],['E','油耗(km/L)'],['park','停車費(月)'],['othM','其他每月支出(選填)'],['othO','其他一次性支出(選填)'],['life','每月吃玩等生活費差額(月，可負)'],['mnt','年保養'],['ins','年保險'],['tax','年稅費'],['t','單程通勤(分鐘)'],['a','你有多重視通勤時間(%)',1]];
+const BASIC=new Set('othMA othMB C.othM D.othM meal lifeB C.life D.life salType salAmt wd wh Y B0 Bm R tA modeB pass fare custB tB C.mode C.P C.DP C.t D.mode D.P D.DP D.t'.split(' '));const ADV={has:k=>!BASIC.has(k)};
+const OPT={mode:['貸款','現金','已有車'],modeB:['月票','單次購票','自訂每月金額'],salType:SAL};
+let P,cur=0;
+const get=k=>k.includes('.')?P[k.split('.')[0]][k.split('.')[1]]:P[k];
+function put(k,v){const s=k.split('.');s.length>1?P[s[0]][s[1]]=v:P[k]=v}
+const hid=k=>(k==='pass'&&P.modeB!=='月票')||(k==='fare'&&P.modeB!=='單次購票')||(k==='custB'&&P.modeB!=='自訂每月金額')||(k==='xfer'&&P.modeB==='自訂每月金額')||((k==='wd'||k==='wh')&&!['月薪','年薪'].includes(P.salType))||(k==='salAmt'&&P.salType==='不考慮時間成本');
+const hourly=()=>({'時薪':P.salAmt,'直接輸入每小時時間價值':P.salAmt,'月薪':P.salAmt/(P.wd*P.wh),'年薪':P.salAmt/12/(P.wd*P.wh),'不考慮時間成本':0})[P.salType]||0;
+function field(k,lab,pct){if(hid(k))return '';const v=get(k),o=/mode|salType/.test(k)?OPT[k.endsWith('modeB')?'modeB':k==='salType'?'salType':'mode']:null;
+ return `<label class="${ADV.has(k)?'a':''}">${lab}${o?`<select data-k="${k}">${o.map(m=>`<option${m===v?' selected':''}>${m}</option>`).join('')}</select>`:`<input type="number" step="any" ${/life|meal/.test(k)?'':'min="0"'} data-k="${k}" data-p="${pct?1:0}" value="${pct?+(v*100).toFixed(4):v}">`}</label>`}
+function init(i){cur=i;P=RR.withPreset(i);Object.assign(P,{salType:'時薪',salAmt:P.W,wd:22,wh:8,sel:{A:1,B:1,C:1,D:1}});render()}
+function render(){
+ let h='';const fs=(t,l,o,all)=>`<fieldset class="${all?'a':''}" data-o="${o||''}"><legend>${t}</legend><div class="grid">${l}</div></fieldset>`;
+ for(const [t,f] of F)h+=fs(t,f.map(x=>field(x[0],x[1],x[2])).join(''),t[0]==='A'||t[0]==='B'?t[0]:'',f.every(x=>!BASIC.has(x[0])));
+ for(const k of 'CD')h+=fs(k+' '+NM[k],V.map(x=>field(k+'.'+x[0],x[1],x[2])).join(''),k);
+ form.innerHTML=h;
+ form.querySelectorAll('fieldset').forEach(e=>{const o=e.dataset.o;if(o&&!P.sel[o])e.style.display='none'});
+ form.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{put(e.dataset.k,e.tagName==='SELECT'?e.value:(+e.value)/(e.dataset.p==='1'?100:1));/^(modeB|salType)$/.test(e.dataset.k)?render():calc()});
+ sel.innerHTML=ALL.map(k=>`<label><input type="checkbox" ${P.sel[k]?'checked':''} onchange="tog('${k}',this.checked)">${NM[k]}</label>`).join('');
+ pre.innerHTML=RR.PRESETS.map((x,i)=>`<button class="${i===cur?'on':''}" onclick="init(${i})">${x.name}</button>`).join('');calc();
+}
+function tab(i){document.querySelectorAll('.pane').forEach((e,j)=>e.classList.toggle('on',j===i));document.querySelectorAll('.tabs button').forEach((e,j)=>e.classList.toggle('on',j===i))}
+function tog(k,v){P.sel[k]=v?1:0;if(ALL.filter(x=>P.sel[x]).length<2){P.sel[k]=1;alert('至少選擇兩種方案')}render()}
+const f0=x=>x==null?'—':Math.round(x).toLocaleString('zh-TW'),kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
+const tm=(p,k)=>k==='A'?p.tA:k==='B'?p.tB:p[k].t,mh=(p,k)=>2*tm(p,k)/60*p.days;
+function tf(p,v,pc){const q=JSON.parse(JSON.stringify(p)),m=1+pc;if(v==='R')q.R*=m;if(v==='W')q.W*=m;if(v==='G')q.G*=m;if(v==='T'){q.tA*=m;q.tB*=m;q.C.t*=m;q.D.t*=m}return q}
+const best=(O,K,f)=>K.reduce((a,b)=>O[a][f]<=O[b][f]?a:b);
+function check(){const w=[];if(!(P.Y>0))w.push('比較年數需大於 0');if(P.days>31)w.push('每月通勤天數應 ≤ 31');if(P.M>12)w.push('每年通勤月數應 ≤ 12');
+ if(['月薪','年薪'].includes(P.salType)&&!(P.wd*P.wh>0))w.push('請填工作天數與每日工時');
+ for(const k of 'CD')if(P.sel[k]){const v=P[k];if(!(v.E>0))w.push(NM[k]+'油耗需大於 0（目前以 0 元油錢計）');if(v.mode==='貸款'&&v.DP>v.P)w.push(NM[k]+'頭期款大於車價，貸款以 0 計');if(v.n<1)w.push(NM[k]+'貸款期數至少 1 個月')}
+ ALL.forEach(k=>{if(P.sel[k]&&tm(P,k)>240)w.push(NM[k]+'單程通勤時間超過 240 分鐘，請確認')});return w}
+function calc(){
+ P.W=hourly();const K=ALL.filter(k=>P.sel[k]),r=RR.compute(P),O=r.O,mx=Math.max(...K.map(k=>O[k].econ));
+ const rk=f=>{const s=[...K].sort((a,b)=>O[a][f]-O[b][f]);return Object.fromEntries(s.map((k,i)=>[k,i+1]))},rf=rk('fin'),re=rk('econ');
+ const bf=best(O,K,'fin'),be=best(O,K,'econ'),ok=K.filter(k=>O[k].ok).sort((a,b)=>O[a].econ-O[b].econ)[0],hrs=Object.fromEntries(K.map(k=>[k,mh(P,k)*P.M]));
+ const bt=K.reduce((a,b)=>hrs[a]<=hrs[b]?a:b),wt=K.reduce((a,b)=>hrs[a]>=hrs[b]?a:b),sv=hrs[wt]-hrs[bt];
+ hero.innerHTML=`<div class="sm" style="color:#4a6aa5">整體來看（金錢＋時間），成本最低的方案</div><div class="big">🏆 ${NM[be]}</div><div class="stat"><span>整體成本 ${f0(O[be].econ)} 元</span><span>平均每月成本 ${f0(O[be].emcE)} 元</span></div>`+check().map(x=>`<div class="warn">⚠ ${x}</div>`).join('');
+ dash.innerHTML=[['💰 最省錢（實際金錢）',bf,`平均每月 ${f0(O[bf].emcF)} 元`],['⏱ 最省時間',bt,`每年通勤 ${f0(hrs[bt])} 小時，比${NM[wt]}少 ${f0(sv)} 小時`],['⭐ 整體成本最低',be,`平均每月 ${f0(O[be].emcE)} 元`],['✅ 符合預算且最划算',ok,ok?`每月最高支出 ${f0(O[ok].maxM)} 元`:'目前沒有方案符合預算']].map(t=>`<div class="tile"><small>${t[0]}</small><b>${t[1]?NM[t[1]]:'無'}</b><em>${t[2]}</em></div>`).join('');
+ let rc=`<b>綜合建議：</b>`;if(!ok)rc+='目前沒有任何方案同時符合你的存款與每月預算，建議提高預算、尋找租金補助或降低成本後再評估。';
+ else if(ok===be)rc+=`「${NM[be]}」不但整體成本最低，也在你的預算內，是目前最適合的選擇。`;
+ else rc+=`整體成本最低的是「${NM[be]}」，但它${O[be].gapI>0?`初始資金不足 ${f0(O[be].gapI)} 元`:'每月預算不足 '+f0(O[be].gapM)+' 元'}；在預算內最划算的是「${NM[ok]}」，建議先選它，等存款或預算增加再重新評估。`;
+ rc+=bf!==be?` 另外，只看金錢最省的是「${NM[bf]}」，但把時間算進去後「${NM[be]}」更划算。`:'';rec.innerHTML=rc;
+ res.innerHTML=K.map(k=>{const o=O[k];return `<div class="card${k===be?' best':''}"><h3>${NM[k]}${k===be?' ⭐':''}</h3><div class="tt">${f0(o.econ)}<small> 元</small></div><div class="sm">${P.Y} 年合計｜平均每月 ${f0(o.emcE)} 元</div><div class="bar"><i style="width:${o.fin/mx*100}%"></i><i class="t" style="width:${o.pvT/mx*100}%"></i></div><div class="lg"><b></b>實際金錢<b class="t"></b>時間成本</div>${kv('每月通勤時間',f0(mh(P,k))+' 小時')}<span class="badge ${o.ok?'ok':'no'}">${o.ok?'負擔得起':'超出預算'}</span><details><summary>更多數字</summary>${k==='B'?kv('每月交通費',f0(o.fareM)):''}${kv('實際金錢成本',f0(o.fin))}${kv('排名 金錢／整體',rf[k]+'／'+re[k])}${kv('初始支出',f0(o.c0))}${kv('每月最高支出',f0(o.maxM))}</details></div>`}).join('');
+ aff.innerHTML=K.map(k=>{const o=O[k];return `<div class="qa"><b>${NM[k]}</b> <span class="badge ${o.ok?'ok':'no'}">${o.ok?'負擔得起':'超出預算'}</span><p>每月：預算 ${f0(P.Bm)}，最高支出 ${f0(o.maxM)} → ${o.gapM?`<b>不足 ${f0(o.gapM)} 元</b>`:`剩 ${f0(P.Bm-o.maxM)} 元`}。初始：存款 ${f0(P.B0)}，需要 ${f0(o.c0)} → ${o.gapI?`<b>不足 ${f0(o.gapI)} 元</b>`:'足夠'}。</p></div>`}).join('')+'<p class="n">負擔能力只看真正要付的現金，不含時間成本。</p>';
+ const X=K.filter(k=>k!=='A');
+ if(!P.sel.A||!X.length)be_.innerHTML='<p class="n">請選擇「租屋」並至少再選一種通勤方案，才能做損益兩平分析。</p>';else{
+  const t=window.tx&&X.includes(window.tx)?window.tx:X[0],e=r.be[t],a=O.A,b=O[t];
+  const ws=e.ws!=null?`每小時時間價值高於 <b>${f0(e.ws)} 元</b>（目前 ${f0(P.W)}），值得搬出去住。`:(b.H===a.H?'兩方案的通勤時間成本相同，時間價值不影響結果。':`不論時間價值多高，結果都不會改變，目前${NM[e.lower]}較划算。`);
+  const rs=e.rs!=null?`房租低於 <b>${f0(e.rs)} 元/月</b>（目前 ${f0(P.R)}），租屋比${NM[t]}划算。`:`即使房租是 0，租屋的整體成本仍高於${NM[t]}。`;
+  const ts=e.ts!=null?`${NM[t]}單程超過 <b>${f0(e.ts)} 分鐘</b>（目前 ${f0(tm(P,t))}），租屋的整體成本較低。`:(P.W*b.H===0?'時間價值為 0，通勤時間不影響結果。':`不論${NM[t]}通勤多快，租屋都比較划算。`);
+  be_.innerHTML=`<div class="qa">租屋要和誰比？<select onchange="tx=this.value;calc()">${X.map(x=>`<option value="${x}"${x===t?' selected':''}>${NM[x]}</option>`).join('')}</select></div><div class="qa"><b>01 房租上限</b><p>${rs}</p></div><div class="qa"><b>02 時間價值門檻</b><p>${ws}</p></div><div class="qa"><b>03 通勤時間門檻</b><p>${ts}</p></div>`}
+ sim();
+ const S=[['較有利',-.1,-.1,-.1],['基準',0,0,0],['較不利',.1,.1,.2]];let h='<table><tr><th>情境</th><th>房租</th><th>油價</th>'+K.map(k=>`<th>${NM[k]}</th>`).join('')+'<th>最低</th></tr>',b0;
+ for(const [n,a,g,t] of S){const q=tf(tf(tf(P,'R',a),'G',g),'T',t),o=RR.compute(q).O,b=best(o,K,'econ');if(n==='基準')b0=b;h+=`<tr><td>${n}</td><td>${f0(q.R)}</td><td>${q.G.toFixed(1)}</td>${K.map(k=>`<td>${f0(o[k].econ)}</td>`).join('')}<td><b>${NM[b]}</b></td></tr>`}
+ scn.innerHTML=h+'</table><p class="n">各方案整體成本（元）；通勤時間欄位依比例調整所有方案。</p>';
+}
+const be_=document.getElementById('be');
+function sim(){if(!P)return;const K=ALL.filter(k=>P.sel[k]),v=sv.value,pc=+sp.value/100,O0=RR.compute(P).O,O1=RR.compute(tf(P,v,pc)).O,b0=best(O0,K,'econ'),b1=best(O1,K,'econ'),mx=Math.max(...K.map(k=>O1[k].econ));
+ const L={R:'房租',W:'每小時時間價值',G:'油價',T:'通勤時間'}[v];
+ let h=`<p><b>${L} ${pc>=0?'+':''}${Math.round(pc*100)}%</b></p>`+K.map(k=>`<div class="row"><span>${NM[k]}</span><div class="hb${k===b1?' lo':''}" style="width:${O1[k].econ/mx*100}%"></div><span>${f0(O1[k].econ)}</span></div>`).join('');
+ h+=`<p>${b0===b1?`調整後最划算的仍是「${NM[b1]}」。`:`⚠ 最划算的方案由「${NM[b0]}」變成「${NM[b1]}」。`}`+(v==='G'&&!(P.sel.C||P.sel.D)?'（油價只影響機車與汽車）':'')+'</p><table><tr><th>變動</th>'+K.map(k=>`<th>${NM[k]}</th>`).join('')+'</table>';
+ const rows=[-.2,-.1,0,.1,.2].map(p=>{const o=RR.compute(tf(P,v,p)).O,b=best(o,K,'econ');return `<tr><td>${p>0?'+':''}${p*100}%</td>${K.map(k=>`<td class="${k===b?'lo':''}">${f0(o[k].econ)}</td>`).join('')}</tr>`}).join('');
+ sout.innerHTML=h.replace('</table>',rows+'</table>')}
+function exp_(){const K=ALL.filter(k=>P.sel[k]),O=RR.compute(P).O,r=[['項目',...K.map(k=>NM[k])]];
+ for(const [l,f] of [['實際金錢成本','fin'],['整體成本','econ'],['平均每月成本','emcE'],['初始支出','c0'],['每月最高支出','maxM']])r.push([l,...K.map(k=>Math.round(O[k][f]))]);
+ r.push(['是否負擔得起',...K.map(k=>O[k].ok?'是':'否')]);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.download='試算結果.csv';a.click()}
+if(innerWidth<=820)inp.open=false;
+document.body.classList.add('first');init(0);setTimeout(()=>document.body.classList.remove('first'),900);
+</script></body></html>
